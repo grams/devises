@@ -14,6 +14,9 @@ module.exports = defineConfig({
 
   use: {
     baseURL,
+    // Les requêtes émises par le service worker échappent à page.route() : les
+    // tests recevraient les vrais taux. Seul pwa.spec.js le réactive.
+    serviceWorkers: "block",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure",

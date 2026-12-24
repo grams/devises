@@ -4,12 +4,6 @@ const { rowByCode, amountOf, subOf, pressKeys } = require("./utils/dom");
 const { fmt } = require("./utils/format");
 const { MOCK_DATE, FEE_LABEL, crossRates, effRate } = require("./fixtures/currency-data");
 
-// Le service worker de l'app (stratégie "réseau d'abord" pour les taux) tourne
-// dans un contexte séparé et pourrait court-circuiter nos mocks page.route().
-// On le désactive ici pour garder la simulation réseau fiable ; son propre
-// comportement est couvert par tests/pwa.spec.js.
-test.use({ serviceWorkers: "block" });
-
 // Pré-remplit le cache localStorage lu par loadCache() (voir index.html),
 // avant tout script de la page. On teste ainsi directement "l'app lit et
 // utilise un cache existant hors-ligne", sans dépendre du timing réel d'une

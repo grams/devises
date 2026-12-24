@@ -1,6 +1,8 @@
 const { test, expect } = require("@playwright/test");
 const { mockCurrencyApi } = require("./utils/api-mock");
 
+test.use({ serviceWorkers: "allow" });
+
 test.describe("PWA (manifest, meta tags, service worker)", () => {
   test.beforeEach(async ({ page }) => {
     await mockCurrencyApi(page);
